@@ -1,14 +1,31 @@
-# Módulo 01 — Fundamentos da programação em C
+# Unidade 01 - Fundamentos da Programação em C
+
+**Versão da interface: v2.3.** Organização das notas em leitura contínua, menu lateral de aulas e índice da aula. A branch de publicação e desenvolvimento do material aprovado é `main`.
 
 Disciplina de Microcontroladores — Engenharia de Controle e Automação — IFSP Hortolândia.
 
-**[Acessar o módulo no portal](https://microcontroladores-eca.github.io/fundamentos-c/)** · [Compilador Programiz](https://www.programiz.com/c-programming/online-compiler/) · [Portal da disciplina](https://microcontroladores-eca.github.io/)
+**[Acessar a unidade no portal](https://microcontroladores-eca.github.io/fundamentos-c/)** · [Compilador Programiz](https://www.programiz.com/c-programming/online-compiler/) · [Portal da disciplina](https://microcontroladores-eca.github.io/)
 
-Dois encontros de quatro aulas, em C convencional, sem dependência da arquitetura AVR e sem exigir vetores ou ponteiros. Nesta etapa está disponível a primeira aula.
+Duas aulas, organizadas em oito tópicos, em C convencional, sem dependência da arquitetura AVR e sem exigir vetores ou ponteiros. Nesta etapa está disponível o primeiro tópico da Aula 01.
 
 ## Aula 01 — Pensamento computacional, algoritmos e pseudocódigo
 
 [Baixar a nota de aula completa (Word)](notas-de-aula/Nota_Aula_01_Microcontroladores_IFSP-v6.docx). Material de consulta que inclui conteúdos de aulas posteriores.
+
+### 1.0 Materiais para início da aula
+
+- WING, J. M. *Computational Thinking*. Communications of the ACM, v. 49, n. 3, p. 33–35, 2006. [Ler artigo (PDF)](materiais/Wing06-ct.pdf).
+- CS50x — Aula 0: Scratch, David J. Malan, Universidade de Harvard. [Vídeo em português](https://video.cs50.io/GHZzYAy4NKA) · [Página da aula](https://cs50.harvard.edu/x/weeks/0/).
+
+Trechos selecionados (total de 20 minutos e 10 segundos):
+
+| Início – fim | Conteúdo |
+|---|---|
+| [00:14:12](https://video.cs50.io/GHZzYAy4NKA?start=852) – 00:15:36 | Pensamento computacional, entradas, processamento e saídas |
+| [00:55:23](https://video.cs50.io/GHZzYAy4NKA?start=3323) – 01:04:45 | Algoritmos e resolução de problemas |
+| [01:04:45](https://video.cs50.io/GHZzYAy4NKA?start=3885) – 01:14:09 | Pseudocódigo e estruturas de decisão |
+
+Os links levam ao início de cada trecho; encerre a reprodução no horário final indicado. A seleção foi feita com base nos capítulos do vídeo e nas [legendas oficiais](https://cdn.cs50.net/2025/fall/lectures/0/lang/pt/aula0.srt).
 
 ### 1.1 Pensamento computacional
 
