@@ -6,7 +6,9 @@ Disciplina de Microcontroladores — Engenharia de Controle e Automação — IF
 
 Dois encontros de quatro aulas, em C convencional, sem dependência da arquitetura AVR e sem exigir vetores ou ponteiros. Nesta etapa está disponível a primeira aula.
 
-## Aula 01 — Do pensamento computacional à programação em C
+## Aula 01 — Pensamento computacional, algoritmos e pseudocódigo
+
+[Baixar a nota de aula completa (Word)](notas-de-aula/Nota_Aula_01_Microcontroladores_IFSP-v6.docx). Material de consulta que inclui conteúdos de aulas posteriores.
 
 ### 1.1 Pensamento computacional
 
@@ -70,56 +72,33 @@ FIM
 | 500 | 700 | Autorizada | 200 |
 | 500 | 1000 | Autorizada | 500 |
 
-### 1.7 Implementação em C
+### 1.7 Atividade prática — Ampliação da máquina de venda
 
-Copie o código para o [Programiz](https://www.programiz.com/c-programming/online-compiler/) e execute. O arquivo também está disponível em [exemplos/maquina_v1.c](exemplos/maquina_v1.c).
+Elabore o algoritmo de uma máquina que agora comercializa três produtos. Não utilize uma linguagem de programação.
 
-```c
-#include <stdio.h>
+| Código | Produto | Preço (centavos) |
+|---:|---|---:|
+| 1 | Refrigerante | 500 |
+| 2 | Chocolate | 400 |
+| 3 | Água | 300 |
 
-int main(void)
-{
-    int preco = 500;
-    int valor_recebido;
-    int troco;
+Requisitos: receber o código do produto e identificar seu preço; informar código inválido e encerrar a operação, se necessário; receber o pagamento; verificar se é suficiente; autorizar a venda e calcular o troco ou informar que o pagamento é insuficiente.
 
-    printf("Informe o pagamento em centavos: ");
-    scanf("%d", &valor_recebido);
+Entregue:
 
-    if (valor_recebido >= preco)
-    {
-        troco = valor_recebido - preco;
+1. Identificação das entradas, processamento e saídas.
+2. Algoritmo em linguagem natural.
+3. Pseudocódigo estruturado.
+4. Teste de mesa, preenchendo os resultados esperados e verificando a execução do algoritmo.
 
-        printf("Venda autorizada\n");
-        printf("Troco: %d centavos\n", troco);
-    }
-    else
-    {
-        printf("Pagamento insuficiente\n");
-    }
+| Código | Pagamento (centavos) | Situação esperada | Troco (centavos) |
+|---:|---:|---|---|
+| 1 | 500 | Preencher | Preencher |
+| 2 | 300 | Preencher | Preencher |
+| 3 | 500 | Preencher | Preencher |
+| 9 | 1000 | Preencher | Preencher |
 
-    return 0;
-}
-```
-
-| Elemento | Finalidade |
-|---|---|
-| `#include` | Utilizar recursos de uma biblioteca |
-| `main()` | Ponto de entrada |
-| `int` | Declarar variáveis inteiras |
-| `printf()` | Apresentar informações |
-| `scanf()` | Receber informações |
-| `if`, `else` | Tomar decisões |
-| `return 0` | Término normal do programa |
-
-O operador `&` utilizado em `scanf()` será aprofundado posteriormente. Esta versão pressupõe entrada numérica inteira válida e não negativa.
-
-## Atividades
-
-1. Execute o programa com os quatro pagamentos da tabela.
-2. Modifique o preço para R$ 4,50 e compare os resultados previstos com os obtidos.
-3. Explique os critérios que autorizam a venda.
-4. Elabore pseudocódigo para selecionar três produtos.
+A implementação em C será estudada no próximo tópico.
 
 ## Referência complementar
 

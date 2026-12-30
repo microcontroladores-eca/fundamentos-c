@@ -5,10 +5,11 @@
 <p class="meta">2 encontros · 8 aulas · C convencional · <a href="https://www.programiz.com/c-programming/online-compiler/" target="_blank" rel="noopener noreferrer">Compilador Programiz</a></p>
 <section class="panel" aria-labelledby="programa"><h2 id="programa">Roteiro do módulo</h2><div class="grid"><div class="tile"><h3>Encontro 1 — Fundamentos</h3><ol><li><a href="#aula1">Pensamento computacional, algoritmos e pseudocódigo</a></li><li>Do algoritmo ao programa em C</li><li>Variáveis, operadores e decisões</li><li>Repetições e resolução de problemas</li></ol></div><div class="tile"><h3>Encontro 2 — Representação e operações</h3><ol start="5"><li>Binário, decimal, hexadecimal, bits e bytes</li><li>Operadores bit a bit</li><li>Máscaras e manipulação de bits</li><li>Funções</li></ol></div></div><p class="meta" style="margin-top:14px">Nesta etapa, está disponível o material da Aula 1. Os demais conteúdos serão incorporados progressivamente.</p></section>
 <section id="aula1" aria-labelledby="titulo-aula">
-<p class="label">Aula 1</p><h2 id="titulo-aula" style="font-size:clamp(1.6rem,3vw,2.4rem)">Do pensamento computacional à programação em C</h2>
-<p class="lead">O objetivo é compreender como transformar um problema real em um algoritmo, testá-lo e implementar sua solução.</p>
-<a class="button" href="notas-de-aula/Nota_Aula_01_Microcontroladores_IFSP-v6.docx" download>Baixar nota de aula</a>
-<nav class="local" aria-label="Conteúdo da aula"><a href="#pensamento">Pensamento computacional</a><a href="#problema">Problema</a><a href="#algoritmo">Algoritmo</a><a href="#pseudocodigo">Pseudocódigo</a><a href="#teste">Testes</a><a href="#codigo">Código C</a><a href="#atividade">Atividades</a></nav>
+<p class="label">Aula 1</p><h2 id="titulo-aula" style="font-size:clamp(1.6rem,3vw,2.4rem)">Pensamento computacional, algoritmos e pseudocódigo</h2>
+<p class="lead">O objetivo é compreender um problema, elaborar um algoritmo, representá-lo em pseudocódigo e testá-lo manualmente. Nesta aula ainda não utilizaremos uma linguagem de programação.</p>
+<div class="actions" style="margin:16px 0 10px"><a class="button" href="notas-de-aula/Nota_Aula_01_Microcontroladores_IFSP-v6.docx" download>Baixar nota de aula completa</a></div>
+<p class="meta">Material de consulta: inclui também conteúdos de aulas posteriores. Nesta aula, não é necessário programar em C.</p>
+<nav class="local" aria-label="Conteúdo da aula"><a href="#pensamento">Pensamento computacional</a><a href="#problema">Problema</a><a href="#algoritmo">Algoritmo</a><a href="#pseudocodigo">Pseudocódigo</a><a href="#teste">Testes</a><a href="#atividade">Atividades</a></nav>
 <section id="pensamento" class="panel"><h2>1.1 Pensamento computacional</h2>
 <p>O pensamento computacional é uma forma de organizar o raciocínio para resolver problemas de maneira lógica, estruturada e sistemática. Não depende de um computador ou de uma linguagem de programação.</p><p>Vamos utilizar uma máquina automática de venda de produtos para compreender quatro conceitos complementares.</p>
 <div class="grid">
@@ -20,7 +21,7 @@
 <div class="callout"><strong>Ideia fundamental:</strong> primeiro compreendemos o problema, depois elaboramos a solução e, finalmente, escrevemos o código.</div></section>
 <section id="problema" class="panel"><h2>1.2 Definição do problema</h2><p>Consideraremos uma máquina simplificada que comercializa um refrigerante por R$ 5,00. O programa receberá o pagamento, verificará se é suficiente e autorizará a venda, calculando o troco quando necessário.</p>
 <div class="payment"><div class="product"><small>Produto disponível</small><strong>Refrigerante</strong><div class="price">R$ 5,00</div><small>Preço fixo</small></div><div class="simulation"><h3>Experimente a lógica da máquina</h3><form id="sim-form"><label for="pagamento">Pagamento (em centavos)</label><div class="actions" style="margin-top:6px"><input id="pagamento" type="number" min="0" max="1000000" step="1" value="700" required aria-describedby="payment-help"><button class="button" type="submit">Verificar</button></div><p id="payment-help" class="meta">Exemplo: 700 equivale a R$ 7,00.</p></form><div id="resultado" role="status" aria-live="polite" class="result"><strong>Venda autorizada</strong><br>Troco: 200 centavos (R$ 2,00).</div></div></div>
-<p class="meta" style="margin-top:12px">A simulação representa a mesma lógica que implementaremos em C. Não controla estoque, moedas físicas ou devolução de pagamento insuficiente.</p>
+<p class="meta" style="margin-top:12px">A simulação permite observar o comportamento do algoritmo e comparar suas saídas com as previsões. Não controla estoque, moedas físicas ou devolução de pagamento insuficiente.</p>
 <h2 style="margin-top:26px">1.3 Entradas, processamento e saídas</h2><div class="steps"><div class="step"><strong>Entrada</strong>Valor do pagamento.</div><div class="step"><strong>Processamento</strong>Comparar com o preço e calcular o troco.</div><div class="step"><strong>Saída</strong>Situação da venda e troco.</div></div></section>
 <section id="algoritmo" class="panel"><h2>1.4 Elaboração do algoritmo</h2><p>Um algoritmo é uma sequência ordenada, finita e suficientemente precisa de instruções para resolver um problema. Para a máquina simplificada:</p><ol><li>Definir o preço do produto.</li><li>Receber o valor do pagamento.</li><li>Comparar o valor recebido com o preço.</li><li>Se o pagamento for suficiente, calcular o troco e autorizar a venda.</li><li>Caso contrário, informar que o pagamento é insuficiente.</li></ol><p>Existem três estruturas fundamentais: <strong>sequência</strong> (executar na ordem), <strong>decisão</strong> (escolher conforme a condição) e <strong>repetição</strong> (executar instruções várias vezes). Neste primeiro exemplo utilizaremos sequência e decisão.</p></section>
 <section id="pseudocodigo" class="panel"><h2>1.5 Representação em pseudocódigo</h2><p>O pseudocódigo descreve o algoritmo em linguagem humana estruturada, sem exigir a sintaxe de uma linguagem de programação.</p><pre><code>INÍCIO
@@ -38,42 +39,17 @@
     FIM SE
 
 FIM</code></pre><p>Os valores monetários são representados em centavos para trabalharmos com números inteiros.</p></section>
-<section id="teste" class="panel"><h2>1.6 Teste manual do algoritmo</h2><p>Antes de escrever o programa, verificamos o comportamento esperado para diferentes entradas.</p><div class="scroll"><table><thead><tr><th scope="col">Preço (centavos)</th><th scope="col">Pagamento (centavos)</th><th scope="col">Situação da venda</th><th scope="col">Troco (centavos)</th></tr></thead><tbody><tr><td>500</td><td>300</td><td>Não autorizada</td><td>—</td></tr><tr><td>500</td><td>500</td><td>Autorizada</td><td>0</td></tr><tr><td>500</td><td>700</td><td>Autorizada</td><td>200</td></tr><tr><td>500</td><td>1000</td><td>Autorizada</td><td>500</td></tr></tbody></table></div><div class="callout">Um programa que compila e executa não necessariamente resolve o problema corretamente. É preciso comparar seus resultados com o comportamento esperado.</div></section>
-<section id="codigo" class="panel"><h2>1.7 Implementação em linguagem C</h2><p>Abra o compilador online, copie o programa abaixo, execute-o e informe o valor do pagamento em centavos.</p><div class="actions"><a class="button" href="https://www.programiz.com/c-programming/online-compiler/" target="_blank" rel="noopener noreferrer">Abrir Programiz</a><a href="exemplos/maquina_v1.c" download>Baixar código .c</a></div>
-<div class="codeheader"><strong>maquina_v1.c</strong><button id="copiar" class="button secondary" type="button">Copiar código</button><span id="copiado" role="status" class="meta"></span></div><pre><code id="fonte">#include &lt;stdio.h&gt;
-
-int main(void)
-{
-    int preco = 500;
-    int valor_recebido;
-    int troco;
-
-    printf("Informe o pagamento em centavos: ");
-    scanf("%d", &amp;valor_recebido);
-
-    if (valor_recebido &gt;= preco)
-    {
-        troco = valor_recebido - preco;
-
-        printf("Venda autorizada\n");
-        printf("Troco: %d centavos\n", troco);
-    }
-    else
-    {
-        printf("Pagamento insuficiente\n");
-    }
-
-    return 0;
-}
-</code></pre>
-<div class="scroll"><table><thead><tr><th scope="col">Elemento</th><th scope="col">Finalidade</th></tr></thead><tbody><tr><td><code>#include</code></td><td>Utilizar recursos de uma biblioteca</td></tr><tr><td><code>main()</code></td><td>Ponto de entrada do programa</td></tr><tr><td><code>int</code></td><td>Declarar variáveis inteiras</td></tr><tr><td><code>printf()</code></td><td>Apresentar informações</td></tr><tr><td><code>scanf()</code></td><td>Receber informações</td></tr><tr><td><code>if e else</code></td><td>Tomar decisões</td></tr><tr><td><code>return 0</code></td><td>Indicar o término normal do programa</td></tr></tbody></table></div><p class="meta" style="margin-top:14px">Neste primeiro contato, não precisamos aprofundar o operador <code>&amp;</code> em <code>scanf()</code>. O programa pressupõe que a entrada seja um número inteiro válido e não negativo.</p></section>
-<section id="atividade" class="panel"><h2>Atividades de fixação</h2><ol><li>Execute o programa com os quatro valores da tabela anterior e compare os resultados.</li><li>Modifique o preço do produto para R$ 4,50, preveja o resultado e teste novamente.</li><li>Explique com suas palavras quando o programa autoriza ou não a venda.</li><li>Elabore um pseudocódigo para permitir a seleção entre três produtos, sem precisar implementá-lo em C neste momento.</li></ol>
-<h3 style="margin-top:24px">Evolução do miniprojeto</h3><div class="scroll"><table><thead><tr><th scope="col">Versão</th><th scope="col">Funcionalidade</th><th scope="col">Conceito</th></tr></thead><tbody><tr><td>V1</td><td>Venda de um produto</td><td>Variáveis e decisões</td></tr><tr><td>V2</td><td>Seleção entre três produtos</td><td>Operadores e condições</td></tr><tr><td>V3</td><td>Recebimento de várias moedas</td><td>Repetições</td></tr><tr><td>V4</td><td>Cálculo da quantidade de moedas do troco</td><td>Divisão inteira e resto</td></tr><tr><td>V5</td><td>Separação das tarefas</td><td>Funções</td></tr></tbody></table></div><p class="meta" style="margin-top:12px">As versões seguintes são propostas de evolução, não atividades obrigatórias desta primeira aula.</p></section>
+<section id="teste" class="panel"><h2>1.6 Teste manual do algoritmo</h2><p>Antes de escrever o programa, verificamos o comportamento esperado para diferentes entradas.</p><div class="scroll"><table><thead><tr><th scope="col">Preço (centavos)</th><th scope="col">Pagamento (centavos)</th><th scope="col">Situação da venda</th><th scope="col">Troco (centavos)</th></tr></thead><tbody><tr><td>500</td><td>300</td><td>Não autorizada</td><td>—</td></tr><tr><td>500</td><td>500</td><td>Autorizada</td><td>0</td></tr><tr><td>500</td><td>700</td><td>Autorizada</td><td>200</td></tr><tr><td>500</td><td>1000</td><td>Autorizada</td><td>500</td></tr></tbody></table></div><div class="callout">O teste de mesa permite verificar a lógica da solução antes de escrever qualquer código. Compare os resultados obtidos com o comportamento esperado.</div></section>
+<section id="atividade" class="panel"><h2>1.7 Atividade prática — Ampliação da máquina de venda</h2><p>O desafio é elaborar o algoritmo de uma máquina que agora comercializa três produtos. Não utilize uma linguagem de programação nesta atividade.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Código</th><th scope="col">Produto</th><th scope="col">Preço em centavos</th></tr></thead><tbody><tr><td>1</td><td>Refrigerante</td><td>500</td></tr><tr><td>2</td><td>Chocolate</td><td>400</td></tr><tr><td>3</td><td>Água</td><td>300</td></tr></tbody></table></div>
+<h3 style="margin-top:22px">Requisitos</h3><ul><li>Receber o código do produto escolhido e identificar seu preço. Se o código for inválido, informar o erro e encerrar a operação.</li><li>Receber o pagamento, em centavos.</li><li>Verificar se o valor recebido é suficiente. Se for, autorizar a venda e calcular o troco; caso contrário, informar que o pagamento é insuficiente.</li></ul>
+<h3 style="margin-top:22px">O que entregar</h3><ol><li>Identificação das entradas, do processamento e das saídas do problema.</li><li>Algoritmo em linguagem natural, com suas etapas em ordem.</li><li>Pseudocódigo estruturado, utilizando decisões quando necessário.</li><li>Teste de mesa. Preencha os resultados esperados para os seguintes cenários e confirme se seu algoritmo produz essas saídas.</li></ol>
+<div class="scroll"><table><thead><tr><th scope="col">Código escolhido</th><th scope="col">Pagamento (centavos)</th><th scope="col">Situação esperada</th><th scope="col">Troco (centavos)</th></tr></thead><tbody><tr><td>1</td><td>500</td><td>Preencher</td><td>Preencher</td></tr><tr><td>2</td><td>300</td><td>Preencher</td><td>Preencher</td></tr><tr><td>3</td><td>500</td><td>Preencher</td><td>Preencher</td></tr><tr><td>9</td><td>1000</td><td>Preencher</td><td>Preencher</td></tr></tbody></table></div>
+<div class="callout"><strong>Entrega:</strong> o algoritmo, o pseudocódigo e a tabela de testes. A implementação em C será estudada no próximo tópico.</div></section>
 <section class="panel"><h2>Material complementar</h2><ul><li><a href="https://cs50.harvard.edu/x/weeks/0/" target="_blank" rel="noopener noreferrer">Harvard CS50 — Aula 0</a></li><li><a href="https://cs50.harvard.edu/x/notes/0/" target="_blank" rel="noopener noreferrer">Notas de aula do CS50</a>: resolução de problemas, algoritmos e pseudocódigo.</li></ul></section>
 </section></main><footer><div class="wrap">Disciplina de Microcontroladores · IFSP Hortolândia</div></footer>
 <script>
 const form=document.getElementById('sim-form'), pagamento=document.getElementById('pagamento'), resultado=document.getElementById('resultado');
 const moeda=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(n/100);
 form.addEventListener('submit',e=>{e.preventDefault();const n=pagamento.valueAsNumber; if(!Number.isInteger(n)||n<0)return;const ok=n>=500;resultado.classList.toggle('error',!ok);resultado.replaceChildren();const titulo=document.createElement('strong');titulo.textContent=ok?'Venda autorizada':'Pagamento insuficiente';resultado.append(titulo,document.createElement('br'),ok?'Troco: '+(n-500)+' centavos ('+moeda(n-500)+').':'Faltam '+(500-n)+' centavos ('+moeda(500-n)+').');});
-document.getElementById('copiar').addEventListener('click',async()=>{const msg=document.getElementById('copiado');try{await navigator.clipboard.writeText(document.getElementById('fonte').textContent);msg.textContent='Código copiado.';}catch{msg.textContent='Selecione e copie o código manualmente.';}});
 </script></body></html>
